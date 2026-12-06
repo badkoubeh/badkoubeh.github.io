@@ -1,14 +1,16 @@
 ---
 layout: project
-title: "robustmargin — failure thresholds with CIs"
-description: "robustmargin: model-agnostic dose-response threshold estimation for Python. Failure thresholds with profile-likelihood and Fieller intervals, censoring handled."
+title: "robustmargin: robustness margins with confidence intervals (Python, PyPI)"
+description: "robustmargin is an open-source Python package on PyPI by Babak Badkoubeh: robustness margins and failure thresholds with confidence intervals, by dose-response threshold estimation."
 permalink: /projects/robustmargin/
 software:
   name: robustmargin
-  description: "Dose-response threshold and robustness-margin estimation for any severity-outcome dataset. Binomial probit/logit/cloglog fits, thresholds with profile-likelihood or delta intervals, censoring, Fieller and log-delta intervals on threshold ratios, fit diagnostics."
+  description: "Dose-response threshold and robustness-margin estimation for any severity-outcome dataset. Binomial and Gaussian dose-response fits, isotonic fits, thresholds with profile-likelihood, delta or bootstrap intervals, censoring, Fieller and log-delta intervals on threshold ratios, clustered and paired inference, design planning, fit diagnostics."
   repo: https://github.com/robustmargin/robustmargin
+  pypi: https://pypi.org/project/robustmargin/
+  doi: https://doi.org/10.5281/zenodo.23585829
   license: https://spdx.org/licenses/Apache-2.0.html
-  version: "0.1.1"
+  version: "0.4.0"
   status: Alpha
 ---
 
@@ -16,13 +18,15 @@ software:
 
 <p class="subtitle">Failure thresholds with confidence intervals, for any system</p>
 
-`robustmargin` takes success counts at increasing levels of stress and returns the severity at which performance crosses a level you choose — with an interval around it. When the data can't support a number, it says so: a threshold beyond the tested range is reported as a censored bound, and a failed fit carries a status flag instead of an estimate.
+**[robustmargin on PyPI](https://pypi.org/project/robustmargin/)** · [Source on GitHub](https://github.com/robustmargin/robustmargin) · [Zenodo DOI](https://doi.org/10.5281/zenodo.23585829)
+
+`robustmargin` is an open-source Python package I wrote and maintain. It takes success counts at increasing levels of stress and returns the severity at which performance crosses a level you choose — with an interval around it. When the data can't support a number, it says so: a threshold beyond the tested range is reported as a censored bound, and a failed fit carries a status flag instead of an estimate.
 
 ```bash
 pip install robustmargin
 ```
 
-Python 3.11 or later, Apache-2.0. 0.1.1 is the first release; while the version is below 1.0, a minor release may change the API.
+Python 3.11 or later, Apache-2.0. The latest release is 0.4.0; while the version is below 1.0, a minor release may change the API.
 
 <div class="code-label">Worked example — Finney's (1971) toxicity data</div>
 
@@ -47,13 +51,17 @@ t50 = threshold(fit, definition=Definition.absolute(0.5),
 # with a 95% profile-likelihood interval
 ```
 
-## What 0.1.1 does
+## What 0.4.0 does
 
-- Binomial dose-response fits with a probit, logit or complementary log-log link, each asymptote fixed or estimated.
+- Binomial dose-response fits with a probit, logit or complementary log-log link, each asymptote fixed or estimated, for pass/fail outcomes that fall or rise with severity.
+- Continuous outcomes: Gaussian least-squares curves for real-valued scores.
+- Model-free isotonic fits, with bootstrap threshold intervals.
 - Thresholds under three definitions: a fixed performance level, a fraction of control performance, or a fraction of the fitted dynamic range.
-- Profile-likelihood or delta-method confidence intervals.
+- Profile-likelihood, delta-method or bootstrap confidence intervals.
 - Censoring, so a system that never breaks in range gets a one-sided bound rather than a silently-reported last grid point, and a failed fit reports exact bounds where the data support them and no estimate.
-- **Fieller or log-delta intervals on the ratio of two thresholds**, for testing whether one failure mode has a lower threshold than another.
+- **Fieller or log-delta intervals on the ratio of two thresholds**, for testing whether one failure mode has a lower threshold than another, or whether a training intervention moved the margin.
+- Clustered and paired inference for outcomes measured on shared scenarios: cluster-robust intervals and paired ratios.
+- Simulation-based design planning: size a sweep from a pilot fit for the interval width you need.
 - Goodness-of-fit, dispersion and link-comparison diagnostics, plus a monotonicity check on the raw counts. They're reported, never acted on: nothing is rescaled, and the link you chose is never swapped for a better-scoring one.
 - A grid break-point rule — the first tested severity at which observed performance falls below a criterion — labelled as an observed grid statistic, not an estimated threshold.
 - Frozen, self-checking result objects, written to a JSON score card against a versioned JSON Schema that ships in the package.
@@ -62,12 +70,8 @@ t50 = threshold(fit, definition=Definition.absolute(0.5),
 
 It has no GPU dependency, no ML-framework dependency, and no idea what a vehicle is. `numpy`, `scipy`, `statsmodels`, nothing else. Fits, thresholds and ratio intervals are tested against reference results from R's `drc` package.
 
-## Not yet
-
-Continuous outcomes, clustered and paired inference, and design helpers are planned for 0.2. Until clustered inference lands, an overdispersed fit's intervals should be treated as too narrow — the diagnostics flag when that applies.
-
 ## Where it came from
 
 The grid break-point rule started in [zeta-bench](https://github.com/badkoubeh/zeta-bench) — a control-theory benchmark whose reference environment is 6-DOF rocket landing — and zeta-bench's per-controller robustness cards call it from the package today. The second consumer, [marginbench]({{ '/projects/marginbench/' | relative_url }}), is being built on it in an unrelated problem domain, which makes it a real test of whether the statistics core is genuinely domain-agnostic. (Both consumers share an author — that's evidence of domain-generality, not of external adoption.)
 
-[GitHub](https://github.com/robustmargin/robustmargin) · [PyPI](https://pypi.org/project/robustmargin/)
+Install it from [PyPI](https://pypi.org/project/robustmargin/), read the source on [GitHub](https://github.com/robustmargin/robustmargin), or cite it through [Zenodo](https://doi.org/10.5281/zenodo.23585829).

@@ -13,10 +13,15 @@ layout: default
   "name": {{ page.software.name | jsonify }},
   "description": {{ page.software.description | jsonify }},
   "url": {{ page.url | absolute_url | jsonify }},{% if page.software.repo %}
-  "codeRepository": {{ page.software.repo | jsonify }},{% endif %}{% if page.software.license %}
+  "codeRepository": {{ page.software.repo | jsonify }},{% endif %}{% if page.software.doi %}
+  "identifier": {{ page.software.doi | jsonify }},{% endif %}
+{% if page.software.pypi %}  "sameAs": {{ page.software.pypi | jsonify }},
+{% endif %}{% if page.software.license %}
   "license": {{ page.software.license | jsonify }},{% endif %}{% if page.software.version %}
   "version": {{ page.software.version | jsonify }},{% endif %}
-  "programmingLanguage": "Python",
+  "programmingLanguage": "Python",{% if page.software.pypi %}
+  "runtimePlatform": "Python 3.11+",
+  "targetProduct": { "@type": "SoftwareApplication", "name": {{ page.software.name | jsonify }}, "applicationCategory": "DeveloperApplication", "operatingSystem": "OS Independent", "downloadUrl": {{ page.software.pypi | jsonify }} },{% endif %}
   "creativeWorkStatus": {{ page.software.status | jsonify }},
   "author": {
     "@type": "Person",
