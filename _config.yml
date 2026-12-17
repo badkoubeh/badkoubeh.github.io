@@ -1,9 +1,10 @@
 # Site settings — built natively by GitHub Pages (Jekyll).
 title: Babak Badkoubeh
-tagline: RL Engineer, Robustness Evaluation
+tagline: Lead AI Research Engineer, RL & Robustness Evaluation
 description: >-
-  Babak Badkoubeh is an RL engineer building open tools that report where
-  driving and robotics policies break: failure thresholds in sensor units, with CIs.
+  Babak Badkoubeh is a lead AI research engineer in reinforcement learning and
+  robustness evaluation of RL post-trained models, building open tools that report
+  where models break, with confidence intervals.
 url: https://badkoubeh.github.io
 baseurl: ""
 lang: en
@@ -52,7 +53,7 @@ defaults:
         path: /assets/og-card.png
         width: 1200
         height: 630
-        alt: "Babak Badkoubeh — RL engineer, robustness evaluation for open-weight policies"
+        alt: "Babak Badkoubeh — Lead AI Research Engineer, reinforcement learning and robustness evaluation of RL post-trained models"
   - scope:
       path: ""
       type: posts

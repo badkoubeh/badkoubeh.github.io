@@ -36,7 +36,7 @@ The consistency measure I use is a deterministic, rule-based re-implementation i
 
 ## The question: does RL post-training actually widen the margin? {#does-rl-post-training-widen-the-margin}
 
-I'm an RL engineer, and this is the question I keep running into without being able to answer it.
+I'm an AI research engineer specializing in reinforcement learning, and this is the question I keep running into without being able to answer it.
 
 There's a plausible mechanism for why it should. Supervised fine-tuning optimises agreement with demonstrations that were, almost by construction, collected under nominal conditions — there's no gradient signal for what to do when the state estimate is wrong, because nothing in the demonstration set has a wrong state estimate. RL optimises a return under a distribution the policy itself visits, which at least opens the door to the tails. Add a reward term targeting the specific property you care about — agreement between a model's stated reasoning and its executed action, say — and you have direct pressure on something SFT can only reach indirectly.
 
