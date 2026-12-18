@@ -2,7 +2,7 @@
 
 Source for **[badkoubeh.github.io](https://badkoubeh.github.io)**, the research site of Babak Badkoubeh.
 
-I work on reinforcement learning post-training, and I build open measurement tools that answer a question the field doesn't currently report: **where does this model break, and how confident are we in that number?** Not an accuracy-versus-severity curve — a failure threshold in real sensor units (metres, degrees, milliseconds), with a confidence interval, designed to run on a single 24 GB GPU.
+I work on reinforcement learning post-training. My research interest is robustness evaluation and building a safety stack for learned policies, so they can be deployed in the real world safely, especially action models, where a wrong action can hurt people. The question behind my tools: **where does this model break, and how confident are we in that number?**
 
 The method is dose-response estimation borrowed from toxicology and psychophysics — ED50/EDx thresholds, profile-likelihood intervals, and Fieller intervals on the ratio of two thresholds — applied to robustness evaluation of RL post-trained models and policies, starting with open-weight driving vision-language-action models.
 
