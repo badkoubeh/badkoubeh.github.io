@@ -6,7 +6,9 @@ permalink: /now/
 
 # Now
 
-<p class="updated">Updated October 2026.</p>
+<p class="updated">Updated December 2026.</p>
+
+By day I lead a team of AI engineers building an enterprise AI platform: agent harness, evaluation framework, RL environments and a knowledge graph with a knowledge loop. The research on this site is independent of that work.
 
 - Standing up the released Alpamayo inference path on a single 24 GB GPU and measuring real per-inference wall-clock. (Published latency figures reflect an optimised runtime; I expect the released PyTorch path to be considerably slower.)
 - Released [`robustmargin`]({{ '/projects/robustmargin/' | relative_url }}) 0.4.0 on [PyPI](https://pypi.org/project/robustmargin/): continuous outcomes, isotonic fits with bootstrap intervals, clustered and paired inference, and design planning are now out.
